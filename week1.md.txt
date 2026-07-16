@@ -1,0 +1,36 @@
+# OWASP Top 10 Vulnerabilities - Week 1 Research
+
+## 1. Injection
+- **What it is:** Injection happens when untrusted data is sent to a program, like a database, without proper checks. The program then runs unintended commands.
+- **How attackers exploit it:** An attacker can type malicious code into a login form or search box. For example, entering `' OR '1'='1` in a username field can trick the system into giving access.
+- **Real-world example:** The 2017 Equifax breach was partly due to an injection flaw, exposing sensitive data of millions of people.
+- **Prevention:** Developers should use parameterized queries (prepared statements) instead of directly inserting user input into commands.
+
+## 2. Broken Authentication
+- **What it is:** This occurs when login systems are not secure, allowing attackers to impersonate users.
+- **How attackers exploit it:** If passwords are weak or session tokens are predictable, attackers can guess or steal them to log in as someone else.
+- **Real-world example:** In 2010, Twitter had issues with session handling that allowed attackers to hijack accounts.
+- **Prevention:** Use strong password policies, multi-factor authentication, and secure session management.
+
+## 3. Cross-Site Scripting (XSS)
+- **What it is:** XSS lets attackers inject malicious scripts into websites that other users visit.
+- **How attackers exploit it:** An attacker can post a script in a comment section. When others view the page, the script runs in their browser, stealing cookies or redirecting them.
+- **Real-world example:** In 2005, the MySpace “Samy worm” spread rapidly by exploiting XSS, affecting over a million profiles.
+- **Prevention:** Escape and validate all user input, and use frameworks that automatically handle unsafe characters.
+
+## 4. Sensitive Data Exposure
+- **What it is:** This happens when private information (like passwords or credit card numbers) is not properly protected.
+- **How attackers exploit it:** If data is stored without encryption, attackers who gain access can read it easily.
+- **Real-world example:** In 2019, Capital One suffered a breach where sensitive customer data was exposed due to poor cloud configuration.
+- **Prevention:** Encrypt sensitive data both in storage and during transmission, and avoid storing unnecessary personal information.
+
+## 5. Security Misconfiguration
+- **What it is:** This occurs when systems are set up with default settings, unnecessary features, or weak permissions.
+- **How attackers exploit it:** Attackers look for open admin panels, unused accounts, or exposed error messages to gain control.
+- **Real-world example:** In 2018, thousands of MongoDB databases were left open without passwords, leading to massive data leaks.
+- **Prevention:** Regularly update software, disable unused features, and follow secure configuration guidelines.
+
+---
+
+## Personal Reflection
+The vulnerability that surprised me most was **Cross-Site Scripting (XSS)**. I didn’t realize how something as simple as a comment box could be used to spread harmful code across thousands of users. It showed me how small oversights in input validation can lead to huge consequences.
